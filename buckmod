@@ -1,0 +1,43 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "buckmod",
+  "platforms": {
+    "linux-x86_64": {
+      "size": 2968211,
+      "hash": "sha256",
+      "digest": "a7a40046a38caa6916d577863822f74c8b224a32974e4d6743ffdf92104060c7",
+      "format": "tar.gz",
+      "path": "buckmod",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buckmod/releases/download/v0.1.0/buckmod-x86_64-unknown-linux-musl.tar.gz"
+        }
+      ]
+    },
+    "linux-aarch64": {
+      "size": 2814056,
+      "hash": "sha256",
+      "digest": "49f492deaa5fc1635a32eae8a16b4382ca109688914f7e7f9d6e80311438fd31",
+      "format": "tar.gz",
+      "path": "buckmod",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buckmod/releases/download/v0.1.0/buckmod-aarch64-unknown-linux-musl.tar.gz"
+        }
+      ]
+    },
+    "macos-aarch64": {
+      "size": 2619741,
+      "hash": "sha256",
+      "digest": "a1f93d0b81b7876a4a539345a48cece9e24416c8dc5dda423b835ea2161bff11",
+      "format": "tar.gz",
+      "path": "buckmod",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buckmod/releases/download/v0.1.0/buckmod-aarch64-apple-darwin.tar.gz"
+        }
+      ]
+    }
+  }
+}

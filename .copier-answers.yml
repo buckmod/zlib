@@ -1,0 +1,10 @@
+# Changes here affect how Copier updates this project.
+_src_path: ../port-starter
+library_name: zlib
+owner: buckmod
+package_name: zlib
+public_header: zlib.h
+sha256: 4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa
+strip_prefix: zlib-1.4
+url: https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.4
+version: 1.4.0.1

@@ -1,0 +1,23 @@
+cxx_test(
+    name = "infcover",
+    srcs = ["//:source[test/infcover.c]"],
+    deps = ["//:zlib", "//:internal"],
+)
+
+cxx_binary(
+    name = "example",
+    srcs = ["//:source[test/example.c]"],
+    deps = ["//:zlib"],
+)
+
+cxx_binary(
+    name = "minigzip",
+    srcs = ["//:source[test/minigzip.c]"],
+    deps = ["//:zlib"],
+)
+
+sh_test(
+    name = "example_roundtrip",
+    test = "roundtrip.sh",
+    args = ["$(location :example)", "$(location :minigzip)"],
+)

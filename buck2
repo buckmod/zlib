@@ -1,0 +1,43 @@
+#!/usr/bin/env dotslash
+
+{
+  "name": "buck2",
+  "platforms": {
+    "linux-aarch64": {
+      "size": 35796269,
+      "hash": "sha256",
+      "digest": "33206feb8807bdb9e214f8dc66709b839eadc63cc2487d60e93d946d23d99c67",
+      "format": "tar.zst",
+      "path": "bin/buck2",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buck2/releases/download/2026-12-15.1/buck2-aarch64-unknown-linux-gnu.tar.zst"
+        }
+      ]
+    },
+    "linux-x86_64": {
+      "size": 35731489,
+      "hash": "sha256",
+      "digest": "c8238431879c1e87861d05f1381bf7a9a1acb90336d70affacd5838952c6207d",
+      "format": "tar.zst",
+      "path": "bin/buck2",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buck2/releases/download/2026-12-15.1/buck2-x86_64-unknown-linux-gnu.tar.zst"
+        }
+      ]
+    },
+    "macos-aarch64": {
+      "size": 30890396,
+      "hash": "sha256",
+      "digest": "2f440e954d9bdde33d828b3ab33d2469ddc094604a91e10d86e2c6606e92ee45",
+      "format": "tar.zst",
+      "path": "bin/buck2",
+      "providers": [
+        {
+          "url": "https://github.com/buckmod/buck2/releases/download/2026-12-15.1/buck2-aarch64-apple-darwin.tar.zst"
+        }
+      ]
+    }
+  }
+}

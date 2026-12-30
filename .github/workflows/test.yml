@@ -1,0 +1,34 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [clang, gcc]
+    env:
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install DotSlash
+        run: |
+          curl -fsSL --retry 3 https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-linux-musl.x86_64.tar.gz -o /tmp/dotslash.tar.gz
+          echo "5cefa0f258e0a58ae53c7a9a5be3890574ddd33d57c66bc9c143cb411012d72a  /tmp/dotslash.tar.gz" | sha256sum -c -
+          tar xf /tmp/dotslash.tar.gz -C "$RUNNER_TEMP" dotslash
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate dependencies and upstream tests
+        run: |
+          ./buck2 mod check
+          ./buck2 test //tests: -c cxx.compiler=${{ matrix.compiler }} -j "$JOBS" --keep-going
+      - name: Test an independent consumer
+        run: tests/consumer.sh ${{ matrix.compiler }}

@@ -1,0 +1,4 @@
+/buck-out/
+/.buckconfig.local
+/modules.lock.tmp
+/compile_commands.json

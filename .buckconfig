@@ -1,0 +1,26 @@
+[cells]
+root = .
+buckmod = .buckmod/buckmod
+prelude = prelude
+toolchains = toolchains
+none = none
+
+[external_cells]
+buckmod = bundled
+prelude = bundled
+
+[cell_mappings]
+buckmod = root
+prelude = toolchains,config=prelude,ovr_config=prelude,fbcode=none,fbcode_macros=none,fbsource=none,buck=none
+toolchains = prelude
+
+[build]
+execution_platforms = prelude//platforms:default
+
+[project]
+ignore = .git
+
+[parser]
+target_platform_detector_spec = target://...->prelude//platforms:default \
+  target:prelude//...->prelude//platforms:default \
+  target:toolchains//...->prelude//platforms:default
